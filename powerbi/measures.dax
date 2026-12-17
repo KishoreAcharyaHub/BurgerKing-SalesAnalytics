@@ -1,0 +1,82 @@
+-- ==========================================
+-- BURGER KING SALES ANALYTICS
+-- DAX MEASURES DOCUMENTATION
+-- ==========================================
+
+-- 1. GROSS SALES
+
+Gross Sales =
+SUM(fact_sales[gross_amount])
+
+
+-- 2. TOTAL DISCOUNTS
+
+Total Discounts =
+SUM(fact_sales[discount_amount])
+
+
+-- 3. REFUND AMOUNT
+
+Refund Amount =
+SUM(fact_sales[refund_amount])
+
+
+-- 4. NET SALES
+
+Net Sales =
+[Gross Sales] - [Total Discounts] - [Refund Amount]
+
+
+-- 5. TOTAL ORDERS
+
+Total Orders =
+DISTINCTCOUNT(fact_sales[order_id])
+
+
+-- 6. AVERAGE TICKET
+
+Average Ticket =
+DIVIDE([Net Sales], [Total Orders], 0)
+
+
+-- 7. UNITS SOLD
+
+Units Sold =
+SUM(fact_sales[quantity])
+
+
+-- 8. BUDGET ATTAINMENT
+
+Budget Attainment % =
+DIVIDE([Net Sales], [Budget Net Sales], 0)
+
+
+-- 9. DATA QUALITY - DUPLICATE ORDER LINES
+
+Duplicate Order Lines =
+COUNTROWS(fact_sales)
+    - DISTINCTCOUNT(fact_sales[order_line_id])
+
+
+-- 10. DATA QUALITY - MISSING STORE REFERENCES
+
+Missing Store References =
+VAR MissingStores =
+    EXCEPT(
+        VALUES(fact_sales[store_id]),
+        VALUES(dim_store[store_id])
+    )
+RETURN
+    COALESCE(COUNTROWS(MissingStores), 0)
+
+
+-- 11. FACT STORE COUNT
+
+Fact Store Count =
+DISTINCTCOUNT(fact_sales[store_id])
+
+
+-- 12. DIMENSION STORE COUNT
+
+Dimension Store Count =
+DISTINCTCOUNT(dim_store[store_id])
