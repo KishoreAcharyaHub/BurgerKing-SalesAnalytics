@@ -1,0 +1,58 @@
+table dim_product
+	lineageTag: bc9ee976-c472-4006-a293-3a56a9d5710a
+
+	column product_id
+		dataType: string
+		lineageTag: 1c68a719-24e3-4152-897e-319dee0df81d
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 2bf99e62-211e-42a9-975f-4a40a8be427b
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 9ca077c3-12a6-46ee-8235-f11cccd34093
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: c6819f48-ad5d-4752-9c3c-b73b012ea002
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 287f8bcc-d7ab-4c78-8a65-43c6ff2629bf
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kisho\Downloads\SalesAnalytics_220_Stores_All_CSVs\dim_product.csv"),[Delimiter=",", Columns=5, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", type text}, {"name", type text}, {"category", type text}, {"subcategory", type text}, {"is_active", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

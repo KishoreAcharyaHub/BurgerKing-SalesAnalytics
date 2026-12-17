@@ -1,0 +1,45 @@
+table budget_sales
+	lineageTag: 6c69c2d5-80bd-4b64-952d-7f0bb39bda8c
+
+	column month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a3363b60-f062-4483-98ce-0a1cb04bbba1
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 98255d91-e68a-462f-8e62-f6aced2cfcdd
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_net_sales
+		dataType: double
+		lineageTag: 4e9529b5-26d6-4f0e-925e-2c8146a602c8
+		summarizeBy: sum
+		sourceColumn: budget_net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition budget_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kisho\Downloads\SalesAnalytics_220_Stores_All_CSVs\budget_sales.csv"),[Delimiter=",", Columns=3, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"store_id", type text}, {"budget_net_sales", type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"month", type datetime}, {"budget_net_sales", type number}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

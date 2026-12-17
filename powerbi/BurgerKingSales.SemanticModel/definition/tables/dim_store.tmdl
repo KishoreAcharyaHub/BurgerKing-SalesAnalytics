@@ -1,0 +1,73 @@
+table dim_store
+	lineageTag: dc1b771d-a877-4d90-ba8e-0abdd00bbfa7
+
+	column store_id
+		dataType: string
+		lineageTag: 7a6fb75c-f142-4045-9692-4e864e6a918c
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: eb22dd93-4efc-4f2d-b353-8ddaa068d9c0
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 187ac345-779e-49e8-93f0-a2820ce473e4
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 75500680-8c70-455a-b8ec-936c7ec4445d
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5dea763b-a234-43ab-b574-ed3228e8a44d
+		summarizeBy: none
+		sourceColumn: open_date
+
+		variation Variation
+			isDefault
+			relationship: a7193404-ddf6-4815-8af1-be602e712096
+			defaultHierarchy: LocalDateTable_91ee11ee-8518-4810-bfcc-a1a3c3002834.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column franchise_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 73f369e8-1504-4869-869a-0ab97e64fcb2
+		summarizeBy: none
+		sourceColumn: franchise_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kisho\Downloads\SalesAnalytics_220_Stores_All_CSVs\dim_store.csv"),[Delimiter=",", Columns=6, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"store_id", type text}, {"name", type text}, {"region", type text}, {"country", type text}, {"open_date", type date}, {"franchise_flag", type logical}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"open_date", type datetime}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+table dim_channel
+	lineageTag: fdbc254e-f063-4d17-b7bf-3d07f0725e49
+
+	column channel_id
+		dataType: string
+		lineageTag: dc32bb5c-640d-4257-b42e-2092b7884c5c
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: d24c9436-76ac-41a0-84cf-5aa5ddf5ac08
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kisho\Downloads\SalesAnalytics_220_Stores_All_CSVs\dim_channel.csv"),[Delimiter=",", Columns=2, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"channel_id", type text}, {"name", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

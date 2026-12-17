@@ -1,0 +1,55 @@
+table dim_month
+	lineageTag: d22e4646-44c2-475d-9825-396c73257228
+
+	column month_start
+		formatString: General Date
+		lineageTag: acd2e316-9541-4ea9-bdb0-1738f36eda42
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [month_start]
+
+		variation Variation
+			isDefault
+			relationship: 9246e43c-c986-4353-a8c7-3d4b1e2c492d
+			defaultHierarchy: LocalDateTable_184b8451-b91c-4772-8be6-756443f66dc3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		formatString: General Date
+		lineageTag: c1ac6f9c-bfc9-49c8-b183-06baf6a0d17f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year_month]
+
+		variation Variation
+			isDefault
+			relationship: 8fb7e5c3-439e-4f68-8b52-d2a4e82311b7
+			defaultHierarchy: LocalDateTable_ace5ab99-aaf7-418e-a797-7975094f437f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		formatString: 0
+		lineageTag: 5413c24c-9f46-41b8-90e9-22142e589862
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_month = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        dim_date,
+				        "month_start", dim_date[month_start],
+				        "year_month", dim_date[year_month],
+				        "year", YEAR(dim_date[month_start])
+				    )
+				)
+
+	annotation PBI_Id = f7a504e087d84600b36a117b851488c3
+

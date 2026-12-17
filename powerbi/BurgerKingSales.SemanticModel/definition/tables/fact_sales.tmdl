@@ -1,0 +1,131 @@
+table fact_sales
+	lineageTag: ee6cb997-2da0-4ff4-8c9f-83ba4034154a
+
+	column order_id
+		dataType: string
+		lineageTag: f1bc3bf2-46d9-4d9f-9eff-fbe291658b92
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_line_id
+		dataType: string
+		lineageTag: 503893eb-f107-4bec-9c37-54a7aae06ed9
+		summarizeBy: none
+		sourceColumn: order_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 07a1808b-abac-481a-9fb8-af026b192d41
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 9ed12d5b-c742-4af8-99b3-a64ef5da798c
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 82111255-f117-4f8f-a5a4-ccd79d7f8427
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: string
+		lineageTag: e391a527-4ef6-44ad-8a51-19c518e66a2a
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 682acab7-f967-42fd-a5e3-bab7c4d5cafe
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_amount
+		dataType: double
+		lineageTag: 4f6e0a9c-01c7-46a6-88cf-5cf17f0c4bdb
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: 89937f2d-ba94-4d74-99f9-9e9fb304efe2
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_amount
+		dataType: double
+		lineageTag: fd8e782f-e1ea-4f00-bb09-e177e330af3c
+		summarizeBy: sum
+		sourceColumn: tax_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refund_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6f310f01-9f38-40e8-9a59-f1384cf1c3b9
+		summarizeBy: none
+		sourceColumn: refund_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_amount
+		dataType: double
+		lineageTag: 6c5b163a-5afe-4c68-b8c3-868f05c9ad10
+		summarizeBy: sum
+		sourceColumn: refund_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kisho\Downloads\SalesAnalytics_220_Stores_All_CSVs\fact_sales.csv"),[Delimiter=",", Columns=12, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_line_id", type text}, {"date", type date}, {"store_id", type text}, {"product_id", type text}, {"channel_id", type text}, {"quantity", Int64.Type}, {"gross_amount", type text}, {"discount_amount", type text}, {"tax_amount", type text}, {"refund_flag", type logical}, {"refund_amount", type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"date", type datetime}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each true),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Filtered Rows", {{"gross_amount", type text}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"gross_amount", type number}}, "en-US"),
+				    #"Changed Type with Locale2" = Table.TransformColumnTypes(#"Changed Type with Locale1", {{"discount_amount", type number}}, "en-US"),
+				    #"Changed Type with Locale3" = Table.TransformColumnTypes(#"Changed Type with Locale2", {{"tax_amount", type number}}, "en-US"),
+				    #"Changed Type with Locale4" = Table.TransformColumnTypes(#"Changed Type with Locale3", {{"refund_amount", type number}}, "en-US")
+				in
+				    #"Changed Type with Locale4"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

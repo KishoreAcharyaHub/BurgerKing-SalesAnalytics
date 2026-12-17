@@ -1,0 +1,114 @@
+table dim_date
+	lineageTag: 87286433-711b-42fb-8d10-e48ebd5d76fa
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		lineageTag: 7e18af54-b254-4c18-928f-cff11309938c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cab33ab-578e-499c-a3b7-5e1bcf9e287f
+		summarizeBy: sum
+		sourceColumn: week
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d5030b1-544e-44f4-b1a7-429cba3f17aa
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 67a25d79-5ea9-4d62-9821-4ac74307f186
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bddf2f2-cab0-4a23-bdeb-0b89aecda3be
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 80ed68fe-0422-4b29-be97-765033149818
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f0dd9433-9373-4d70-aa6c-e1d3ffd86b41
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 26836742-c786-4587-bdf9-3eef579f015c
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 1a02466c-bcb4-4726-9f8b-04f5d3c97a4b
+
+		level fiscal_year
+			lineageTag: f3efe0fd-1899-4a58-a9c3-361ca6ff84bf
+			column: fiscal_year
+
+		level quarter
+			lineageTag: ac2e68ed-714d-4f57-925a-c448412939b0
+			column: quarter
+
+		level month
+			lineageTag: 2853b3da-d4b4-4edc-a311-c50e92e0282c
+			column: month
+
+		level date
+			lineageTag: 47890163-2835-4c57-8370-d15b425f70da
+			column: date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kisho\Downloads\SalesAnalytics_220_Stores_All_CSVs\dim_date.csv"),[Delimiter=",", Columns=8, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"week", Int64.Type}, {"month", Int64.Type}, {"quarter", type text}, {"fiscal_year", Int64.Type}, {"is_holiday", type logical}, {"year_month", type date}, {"month_start", type date}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"date", type datetime}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

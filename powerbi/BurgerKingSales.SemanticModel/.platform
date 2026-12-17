@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BurgerKingSales"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "871fd1fe-af57-4fa9-ba1d-dde787b04e30"
+  }
+}

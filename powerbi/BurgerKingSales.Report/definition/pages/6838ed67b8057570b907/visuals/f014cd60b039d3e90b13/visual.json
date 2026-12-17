@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f014cd60b039d3e90b13",
+  "position": {
+    "x": 903.1821675634128,
+    "y": 25.088393543428133,
+    "z": 3,
+    "height": 95.926210607225215,
+    "width": 401.41429669485012,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure Table"
+                    }
+                  },
+                  "Property": "Budget Net Sales"
+                }
+              },
+              "queryRef": "Measure Table.Budget Net Sales",
+              "nativeQueryRef": "Budget Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "203a49af3b8076ad7188",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure Table"
+              }
+            },
+            "Property": "Budget Net Sales"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
