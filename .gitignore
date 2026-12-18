@@ -22,3 +22,11 @@ Desktop.ini
 
 # VS Code local settings
 .vscode/
+
+
+
+# Python virtual environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
