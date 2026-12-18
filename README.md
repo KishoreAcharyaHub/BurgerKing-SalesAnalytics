@@ -161,3 +161,7 @@ Key requirements include:
 - Introduce regional access control.
 - Improve dashboard performance.
 - Extend the solution to Microsoft Fabric and Power BI Service.
+
+## 13. MCP server
+
+MCP server This repository includes a prototype MCP server intended to expose the Power BI semantic model for governed queries. server.py implements the MCP interface; Dockerfile and requirements.txt define build/runtime needs. auth_test.py is for safe authentication testing only and is not used for production. Then save it and tell me when that’s done.
